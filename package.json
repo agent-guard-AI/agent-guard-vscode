@@ -14,11 +14,46 @@
     "onStartupFinished"
   ],
   "main": "./out/extension.js",
-  "contributes": {},
+  "contributes": {
+    "colors": [
+      {
+        "id": "kimiStatus.working",
+        "description": "Cor usada quando o agente Kimi está trabalhando",
+        "defaults": {
+          "dark": "#0ea5e9",
+          "light": "#0ea5e9"
+        }
+      },
+      {
+        "id": "kimiStatus.idle",
+        "description": "Cor usada quando o agente Kimi está parado",
+        "defaults": {
+          "dark": "#22c55e",
+          "light": "#22c55e"
+        }
+      },
+      {
+        "id": "kimiStatus.waiting",
+        "description": "Cor usada quando o agente Kimi está esperando",
+        "defaults": {
+          "dark": "#f59e0b",
+          "light": "#f59e0b"
+        }
+      },
+      {
+        "id": "kimiStatus.error",
+        "description": "Cor usada quando o agente Kimi encontrou um erro",
+        "defaults": {
+          "dark": "#ef4444",
+          "light": "#ef4444"
+        }
+      }
+    ]
+  },
   "scripts": {
     "compile": "tsc -p .",
     "watch": "tsc -watch -p .",
-    "test": "tsc -p . && node --test out/state.test.js out/legacy.test.js out/terminal.test.js out/terminal-mapper.test.js"
+    "test": "tsc -p . && node --test out/*.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
